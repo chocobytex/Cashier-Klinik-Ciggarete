@@ -4,6 +4,7 @@ class AppColors {
   AppColors._();
 
   static const Color surfaceCanvas = Color(0xFFF8F7F4);
+  static const Color surfaceCard = Color(0xFFFFFDF9);
   static const Color surfaceSubtle = Color(0x081C1917);
   static const Color surfaceControl = Color(0x0F1C1917);
   static const Color surfaceSelected = Color(0x0FB45309);

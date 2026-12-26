@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
-import '../../core/widgets/app_brand_mark.dart';
+import '../../core/widgets/app_auth_layout.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_text_field.dart';
 import 'login_controller.dart';
@@ -36,18 +36,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   void _handleSubmit() {
     final isValid = ref.read(loginControllerProvider.notifier).submit();
     if (!isValid || !mounted) return;
-
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          backgroundColor: AppColors.surfaceSelectedSecondary,
-          content: Text(
-            'Validasi berhasil. Halaman Pilih Outlet akan disambungkan berikutnya.',
-            style: AppTypography.body14.copyWith(color: AppColors.inkInverse),
-          ),
-        ),
-      );
+    Navigator.of(context).pushReplacementNamed('/outlet-select');
   }
 
   Widget _buildSubtitle() {
@@ -123,85 +112,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Widget build(BuildContext context) {
     final state = ref.watch(loginControllerProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.surfaceCanvas,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth >= 900) {
-            return Row(
-              children: [
-                Container(
-                  width: 480,
-                  height: double.infinity,
-                  color: AppColors.surfaceSubtle,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 64,
-                    vertical: 55,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const AppBrandMark(),
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text('Masuk kasir', style: AppTypography.display46),
-                              const SizedBox(height: 14),
-                              _buildSubtitle(),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(32),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 448),
-                        child: _buildForm(state),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
-          }
-
-          return SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 32,
-                ),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 448),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const AppBrandMark(),
-                      const SizedBox(height: 28),
-                      Text('Masuk kasir', style: AppTypography.display46),
-                      const SizedBox(height: 10),
-                      _buildSubtitle(),
-                      const SizedBox(height: 32),
-                      _buildForm(state),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
+    return AppAuthLayout(
+      title: 'Masuk kasir',
+      subtitle: _buildSubtitle(),
+      form: _buildForm(state),
     );
   }
 }

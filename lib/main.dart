@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme/app_theme.dart';
 import 'features/login/login_page.dart';
+import 'features/open_shift/open_shift_page.dart';
+import 'features/outlet_select/outlet_select_page.dart';
+import 'features/pos/pos_page.dart';
 import 'features/splash/splash_page.dart';
 
 void main() {
@@ -21,6 +24,9 @@ class CashierApp extends StatelessWidget {
       routes: {
         '/splash': (_) => const SplashPage(),
         '/login': (_) => const LoginPage(),
+        '/outlet-select': (_) => const OutletSelectPage(),
+        '/open-shift': (_) => const OpenShiftPage(),
+        '/pos': (_) => const PosPage(),
       },
     );
   }

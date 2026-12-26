@@ -23,6 +23,13 @@ class AppTypography {
     color: AppColors.inkPrimary,
   );
 
+  static final TextStyle heading20 = GoogleFonts.spaceGrotesk(
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+    height: 26 / 20,
+    color: AppColors.inkPrimary,
+  );
+
   static final TextStyle subtitle18 = GoogleFonts.spaceGrotesk(
     fontSize: 18,
     fontWeight: FontWeight.w700,
@@ -43,6 +50,23 @@ class AppTypography {
     fontWeight: FontWeight.w700,
     height: 42 / 32,
     letterSpacing: -0.35,
+    fontFeatures: _tabular,
+    color: AppColors.inkPrimary,
+  );
+
+  static final TextStyle amount26 = GoogleFonts.inter(
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
+    height: 35 / 26,
+    letterSpacing: -0.2,
+    fontFeatures: _tabular,
+    color: AppColors.inkPrimary,
+  );
+
+  static final TextStyle amount21 = GoogleFonts.inter(
+    fontSize: 21,
+    fontWeight: FontWeight.w700,
+    height: 26 / 21,
     fontFeatures: _tabular,
     color: AppColors.inkPrimary,
   );

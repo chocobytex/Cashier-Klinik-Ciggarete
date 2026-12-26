@@ -1,5 +1,10 @@
 import 'package:cashier_klinik_ciggarate/core/theme/app_theme.dart';
 import 'package:cashier_klinik_ciggarate/features/login/login_page.dart';
+import 'package:cashier_klinik_ciggarate/features/open_shift/open_shift_page.dart';
+import 'package:cashier_klinik_ciggarate/features/outlet_select/outlet_select_page.dart';
+import 'package:cashier_klinik_ciggarate/features/pos/pos_page.dart';
+import 'package:cashier_klinik_ciggarate/features/pos/widgets/pos_product_grid_card.dart';
+import 'package:cashier_klinik_ciggarate/features/pos/widgets/pos_product_list_tile.dart';
 import 'package:cashier_klinik_ciggarate/features/splash/splash_page.dart';
 import 'package:cashier_klinik_ciggarate/main.dart';
 import 'package:flutter/material.dart';
@@ -91,5 +96,94 @@ void main() {
       find.byType(TextField).at(1),
     );
     expect(passwordFieldAfter.obscureText, isFalse);
+  });
+
+  testWidgets('Full flow from Login to PosPage dashboard', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light,
+          initialRoute: '/login',
+          routes: {
+            '/login': (_) => const LoginPage(),
+            '/outlet-select': (_) => const OutletSelectPage(),
+            '/open-shift': (_) => const OpenShiftPage(),
+            '/pos': (_) => const PosPage(),
+          },
+        ),
+      ),
+    );
+
+    await tester.enterText(
+      find.byType(TextField).at(0),
+      'kasir@klinikcigarette.test',
+    );
+    await tester.enterText(find.byType(TextField).at(1), 'password');
+    await tester.tap(find.text('Masuk'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OutletSelectPage), findsOneWidget);
+    await tester.tap(find.text('Kaligelis'));
+    await tester.pump();
+    await tester.tap(find.text('Lanjut ke Buka Shift'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OpenShiftPage), findsOneWidget);
+    expect(find.text('Kaligelis · Register 1'), findsOneWidget);
+    await tester.tap(find.text('Rp500rb'));
+    await tester.pump();
+    await tester.tap(find.text('Mulai Shift'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PosPage), findsOneWidget);
+    expect(find.text('Kaligelis • Online'), findsNothing);
+    expect(find.text('Pesanan (0)'), findsOneWidget);
+  });
+
+  testWidgets('PosPage filters, switches view, and updates cart', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const PosPage(),
+        ),
+      ),
+    );
+
+    expect(find.byType(PosProductListTile), findsNWidgets(7));
+    expect(find.text('Pesanan (0)'), findsOneWidget);
+
+    await tester.tap(find.text('Sampoerna A Mild 16'));
+    await tester.pump();
+
+    expect(find.text('Pesanan (1)'), findsOneWidget);
+    expect(find.text('Rp31.000'), findsWidgets);
+
+    await tester.tap(find.text('Djarum Super 12'));
+    await tester.pump();
+
+    expect(find.text('Pesanan (1)'), findsOneWidget);
+
+    await tester.tap(find.byIcon(LucideIcons.layoutGrid));
+    await tester.pump();
+
+    expect(find.byType(PosProductGridCard), findsNWidgets(7));
+
+    await tester.tap(find.text('Kretek'));
+    await tester.pump();
+
+    expect(find.byType(PosProductGridCard), findsNWidgets(2));
   });
 }
