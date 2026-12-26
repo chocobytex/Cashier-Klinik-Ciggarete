@@ -7,9 +7,32 @@ environment:
   sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
+  connectivity_plus: ^7.3.2
+  dio: ^5.11.1
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
+  esc_pos_utils_plus: ^2.0.4
   flutter:
     sdk: flutter
+  flutter_riverpod: ^2.6.1
+  flutter_secure_storage: ^11.2.0
+  flutter_thermal_printer: ^3.0.0
+  google_fonts: ^8.2.1
+  intl: ^0.20.3
+  lucide_icons_flutter: ^4.0.5
+  mobile_scanner: ^7.5.1
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  pdf: ^3.12.0
+  printing: ^5.14.3
   shared_preferences: ^2.2.0
+  url_launcher: ^6.3.3
+  uuid: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

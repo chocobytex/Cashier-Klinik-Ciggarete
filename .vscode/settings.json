@@ -1,0 +1,5 @@
+{
+  "dart.flutterHotReloadOnSave": "all",
+  "dart.openDevTools": "never",
+  "editor.formatOnSave": true
+}
