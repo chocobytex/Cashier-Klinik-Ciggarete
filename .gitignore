@@ -6,6 +6,9 @@ build/
 .flutter-plugins-dependencies
 .metadata
 .idea/
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/settings.json
 *.iml
 .DS_Store
